@@ -1,0 +1,193 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme */
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+  background: #0b0e15;
+  color: #f5f5f5;
+}
+
+/* Links */
+a { color: inherit; text-decoration: none; }
+a:hover { color: #ef4444; }
+
+/* Print helpers */
+@media print {
+  nav, footer, .print\:hidden, .fixed, .no-print { display: none !important; }
+  body { background: #fff !important; color: #000 !important; }
+  img, svg { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* ---------- Buzz & Barrel Design Helpers ---------- */
+:root{
+  --bg:#0b0f1a;          /* page bg */
+  --panel:#0f1422;       /* cards/nav */
+  --panel-2:#111828;     /* darker cards */
+  --muted:#9aa4b2;       /* secondary text */
+  --brand:#ef4444;       /* red */
+  --brand-600:#dc2626;
+  --ring:#334155;        /* slate ring */
+}
+
+body{ background:var(--bg); color:#f8fafc; }
+
+/* Card */
+.bb-card{
+  @apply rounded-2xl border shadow-sm;
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-color: rgba(148,163,184,.15);
+}
+
+/* Section container */
+.bb-wrap{ @apply max-w-6xl mx-auto px-4; }
+
+/* Primary button */
+.bb-btn{
+  @apply inline-flex items-center justify-center rounded-xl px-4 py-2 font-medium transition;
+  background:var(--brand); color:white;
+}
+.bb-btn:hover{ background:var(--brand-600); }
+
+/* Soft button */
+.bb-soft{
+  @apply inline-flex items-center justify-center rounded-xl px-4 py-2 font-medium transition border;
+  background:rgba(255,255,255,.03); border-color: rgba(148,163,184,.2); color:#e5e7eb;
+}
+.bb-soft:hover{ background:rgba(255,255,255,.06); }
+
+/* Chip / price */
+.bb-chip{
+  @apply text-[11px] px-2 py-0.5 rounded-full border inline-flex items-center gap-1;
+  border-color: rgba(148,163,184,.25); color:#e5e7eb;
+  background: rgba(255,255,255,.03);
+}
+
+/* Badges */
+.bb-badge{
+  @apply text-[11px] px-2 py-0.5 rounded-full border inline-flex items-center;
+}
+.bb-badge.green{ color:#86efac; border-color:rgba(16,185,129,.35); background:rgba(16,185,129,.12); }
+.bb-badge.red{ color:#fda4af; border-color:rgba(239,68,68,.35); background:rgba(239,68,68,.12); }
+
+/* Tabs (segmented) */
+.bb-tabs{ @apply inline-flex p-1 rounded-2xl border; border-color: rgba(148,163,184,.2); background:rgba(255,255,255,.04); }
+.bb-tab{
+  @apply px-4 py-2 rounded-xl text-sm font-medium transition;
+  color:#cbd5e1;
+}
+.bb-tab[data-active="true"]{ background:var(--brand); color:white; }
+
+/* Headings */
+.bb-h1{ @apply text-4xl md:text-5xl font-extrabold tracking-tight; }
+.bb-h2{ @apply text-2xl font-bold; }
+
+/* List row separator */
+.bb-row + .bb-row{ border-top:1px dashed rgba(148,163,184,.18); }
+
+
+/* Segmented toggle group */
+.bb-seg {
+  display: inline-flex; gap: .25rem; padding: .25rem;
+  border-radius: 9999px; border: 1px solid rgba(148,163,184,.25);
+  background: rgba(255,255,255,.04);
+}
+.bb-seg-btn {
+  padding: .35rem .7rem; border-radius: 9999px; font-size: .85rem;
+  color: #cbd5e1; transition: background .15s, color .15s;
+}
+.bb-seg-btn[data-active="true"] { background: var(--brand); color: white; }
+.bb-seg-btn:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+.bb-field { color:#cbd5e1; font-size:.8rem; margin-bottom:.25rem; }
+.bb-input {
+  width:100%; background: #0c1020; border:1px solid rgba(148,163,184,.2);
+  border-radius:.75rem; padding:.55rem .75rem; color:#e5e7eb;
+}
+.bb-reset { border:1px solid rgba(148,163,184,.25); border-radius:.9rem; padding:.5rem .9rem; }
+
+
+
+/* ===== 7-Course header polish ===== */
+.bb-meal-head{
+  display:flex; align-items:center; gap:1rem;
+  margin-bottom:1.1rem; padding-bottom:.6rem;
+  border-bottom:1px solid rgba(148,163,184,.18);
+}
+.bb-meal-title{
+  font-weight:800;
+  font-size:clamp(1.7rem,3vw,2.4rem);
+  letter-spacing:-.01em;
+  background:linear-gradient(90deg,#ef4444,#f97316);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+.bb-select-pill{
+  appearance:none; -webkit-appearance:none; -moz-appearance:none;
+  border-radius:9999px;
+  padding:.55rem 2.1rem .55rem .9rem;
+  font-size:.95rem; font-weight:500; color:#f8fafc;
+  border:1px solid rgba(255,255,255,.14);
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%23e5e7eb' stroke-width='2' viewBox='0 0 24 24'><path stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'/></svg>")
+    no-repeat right .75rem center/1rem,
+    linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.03));
+  backdrop-filter: blur(6px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+  transition: background .2s,border-color .2s,box-shadow .2s;
+}
+.bb-select-pill:hover{ border-color:rgba(239,68,68,.55); background-color:rgba(239,68,68,.12); }
+.bb-select-pill:focus{ outline:none; box-shadow:0 0 0 2px rgba(239,68,68,.45); }
+
+/* ===== Sliding Segmented Control ===== */
+.bb-slide {
+  position: relative;
+  display: inline-flex;
+  gap: .25rem;
+  padding: .4rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(148,163,184,.25);
+  background: rgba(255,255,255,.05);
+  backdrop-filter: blur(6px);
+  margin: 0 auto; 
+}
+.bb-slide-btn {
+  position: relative;
+  z-index: 1;
+  padding: .5rem .9rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: .95rem;
+  color: #cbd5e1;
+  white-space: nowrap;
+  transition: color .15s ease;
+}
+.bb-slide-btn[data-active="true"] { color: #111827; } /* text turns dark on pill */
+.bb-slide-thumb {
+  position: absolute; top: .4rem; bottom: .4rem; left: .4rem;
+  border-radius: 9999px;
+  background: linear-gradient(180deg,#ffffff,#e5e7eb);
+  box-shadow: 0 3px 12px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.8);
+  transition: left .25s cubic-bezier(.2,.8,.2,1), width .25s cubic-bezier(.2,.8,.2,1);
+}
+@media (prefers-color-scheme: dark) {
+  .bb-slide-thumb {
+    background: linear-gradient(180deg,#f8fafc,#e5e7eb);
+  }
+}
+
+/* Header flair */
+.bb-meal-title {
+  font-weight: 900;
+  font-size: clamp(1.7rem,3vw,2.4rem);
+  letter-spacing: -.01em;
+  background: linear-gradient(90deg,#ef4444,#f97316);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.bb-meal-head { display:flex; align-items:center; gap:1rem; margin-bottom:1rem; }
+
+
+
+.bb-choice-ui{ @apply block w-full rounded-xl px-3 py-2 border border-white/10 hover:bg-white/5 cursor-pointer; }
+.bb-choice .peer:checked + .bb-choice-ui{ @apply bg-red-500 text-white border-transparent; }
